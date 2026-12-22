@@ -1,0 +1,241 @@
+repeat,forest,variant,n_trees,auc_within_class
+0,this repo,standard,67,0.982028
+0,this repo,oob,67,0.972634
+0,this repo,standard,500,0.982730
+0,this repo,oob,500,0.963333
+0,this repo,standard,2000,0.982737
+0,this repo,oob,2000,0.962636
+0,scikit-learn,standard,67,0.981358
+0,scikit-learn,oob,67,0.975612
+0,scikit-learn,standard,500,0.984743
+0,scikit-learn,oob,500,0.966936
+0,scikit-learn,standard,2000,0.984941
+0,scikit-learn,oob,2000,0.966433
+1,this repo,standard,67,0.972096
+1,this repo,oob,67,0.954942
+1,this repo,standard,500,0.972890
+1,this repo,oob,500,0.955436
+1,this repo,standard,2000,0.973895
+1,this repo,oob,2000,0.955343
+1,scikit-learn,standard,67,0.976092
+1,scikit-learn,oob,67,0.961765
+1,scikit-learn,standard,500,0.977394
+1,scikit-learn,oob,500,0.959939
+1,scikit-learn,standard,2000,0.977594
+1,scikit-learn,oob,2000,0.957533
+2,this repo,standard,67,0.990230
+2,this repo,oob,67,0.976471
+2,this repo,standard,500,0.989633
+2,this repo,oob,500,0.962968
+2,this repo,standard,2000,0.989835
+2,this repo,oob,2000,0.958601
+2,scikit-learn,standard,67,0.990145
+2,scikit-learn,oob,67,0.972163
+2,scikit-learn,standard,500,0.990540
+2,scikit-learn,oob,500,0.964264
+2,scikit-learn,standard,2000,0.990341
+2,scikit-learn,oob,2000,0.959179
+3,this repo,standard,67,0.974726
+3,this repo,oob,67,0.964634
+3,this repo,standard,500,0.976619
+3,this repo,oob,500,0.945881
+3,this repo,standard,2000,0.975919
+3,this repo,oob,2000,0.942371
+3,scikit-learn,standard,67,0.976715
+3,scikit-learn,oob,67,0.964463
+3,scikit-learn,standard,500,0.977616
+3,scikit-learn,oob,500,0.950065
+3,scikit-learn,standard,2000,0.977417
+3,scikit-learn,oob,2000,0.946380
+4,this repo,standard,67,0.994030
+4,this repo,oob,67,0.976886
+4,this repo,standard,500,0.994322
+4,this repo,oob,500,0.968375
+4,this repo,standard,2000,0.994126
+4,this repo,oob,2000,0.968078
+4,scikit-learn,standard,67,0.996523
+4,scikit-learn,oob,67,0.980999
+4,scikit-learn,standard,500,0.996522
+4,scikit-learn,oob,500,0.976079
+4,scikit-learn,standard,2000,0.996026
+4,scikit-learn,oob,2000,0.969884
+5,this repo,standard,67,0.976022
+5,this repo,oob,67,0.959348
+5,this repo,standard,500,0.976818
+5,this repo,oob,500,0.947838
+5,this repo,standard,2000,0.977314
+5,this repo,oob,2000,0.945548
+5,scikit-learn,standard,67,0.980216
+5,scikit-learn,oob,67,0.960994
+5,scikit-learn,standard,500,0.979319
+5,scikit-learn,oob,500,0.951578
+5,scikit-learn,standard,2000,0.978819
+5,scikit-learn,oob,2000,0.947049
+6,this repo,standard,67,0.973637
+6,this repo,oob,67,0.965217
+6,this repo,standard,500,0.974931
+6,this repo,oob,500,0.944777
+6,this repo,standard,2000,0.975324
+6,this repo,oob,2000,0.938176
+6,scikit-learn,standard,67,0.978029
+6,scikit-learn,oob,67,0.965043
+6,scikit-learn,standard,500,0.980325
+6,scikit-learn,oob,500,0.948774
+6,scikit-learn,standard,2000,0.981024
+6,scikit-learn,oob,2000,0.947970
+7,this repo,standard,67,0.968217
+7,this repo,oob,67,0.968161
+7,this repo,standard,500,0.965901
+7,this repo,oob,500,0.947998
+7,this repo,standard,2000,0.963602
+7,this repo,oob,2000,0.947208
+7,scikit-learn,standard,67,0.965204
+7,scikit-learn,oob,67,0.959737
+7,scikit-learn,standard,500,0.969003
+7,scikit-learn,oob,500,0.952716
+7,scikit-learn,standard,2000,0.968701
+7,scikit-learn,oob,2000,0.949518
+8,this repo,standard,67,0.970930
+8,this repo,oob,67,0.960650
+8,this repo,standard,500,0.966532
+8,this repo,oob,500,0.940571
+8,this repo,standard,2000,0.967238
+8,this repo,oob,2000,0.939268
+8,scikit-learn,standard,67,0.973258
+8,scikit-learn,oob,67,0.961885
+8,scikit-learn,standard,500,0.972446
+8,scikit-learn,oob,500,0.951986
+8,scikit-learn,standard,2000,0.971752
+8,scikit-learn,oob,2000,0.946170
+9,this repo,standard,67,0.994346
+9,this repo,oob,67,0.975944
+9,this repo,standard,500,0.995435
+9,this repo,oob,500,0.967356
+9,this repo,standard,2000,0.995237
+9,this repo,oob,2000,0.960183
+9,scikit-learn,standard,67,0.995492
+9,scikit-learn,oob,67,0.970598
+9,scikit-learn,standard,500,0.995443
+9,scikit-learn,oob,500,0.967443
+9,scikit-learn,standard,2000,0.995739
+9,scikit-learn,oob,2000,0.964547
+10,this repo,standard,67,0.974832
+10,this repo,oob,67,0.946641
+10,this repo,standard,500,0.974733
+10,this repo,oob,500,0.949903
+10,this repo,standard,2000,0.975833
+10,this repo,oob,2000,0.953187
+10,scikit-learn,standard,67,0.980241
+10,scikit-learn,oob,67,0.965866
+10,scikit-learn,standard,500,0.979337
+10,scikit-learn,oob,500,0.954005
+10,scikit-learn,standard,2000,0.979236
+10,scikit-learn,oob,2000,0.954895
+11,this repo,standard,67,0.975098
+11,this repo,oob,67,0.969855
+11,this repo,standard,500,0.974710
+11,this repo,oob,500,0.948033
+11,this repo,standard,2000,0.974401
+11,this repo,oob,2000,0.942334
+11,scikit-learn,standard,67,0.978016
+11,scikit-learn,oob,67,0.951860
+11,scikit-learn,standard,500,0.976004
+11,scikit-learn,oob,500,0.938616
+11,scikit-learn,standard,2000,0.977003
+11,scikit-learn,oob,2000,0.939707
+12,this repo,standard,67,0.975121
+12,this repo,oob,67,0.969652
+12,this repo,standard,500,0.970919
+12,this repo,oob,500,0.948425
+12,this repo,standard,2000,0.971025
+12,this repo,oob,2000,0.946728
+12,scikit-learn,standard,67,0.976323
+12,scikit-learn,oob,67,0.963938
+12,scikit-learn,standard,500,0.976317
+12,scikit-learn,oob,500,0.952519
+12,scikit-learn,standard,2000,0.975718
+12,scikit-learn,oob,2000,0.949119
+13,this repo,standard,67,0.985927
+13,this repo,oob,67,0.971135
+13,this repo,standard,500,0.983328
+13,this repo,oob,500,0.960409
+13,this repo,standard,2000,0.982925
+13,this repo,oob,2000,0.957732
+13,scikit-learn,standard,67,0.989432
+13,scikit-learn,oob,67,0.977230
+13,scikit-learn,standard,500,0.988033
+13,scikit-learn,oob,500,0.965525
+13,scikit-learn,standard,2000,0.988932
+13,scikit-learn,oob,2000,0.963938
+14,this repo,standard,67,0.961207
+14,this repo,oob,67,0.951958
+14,this repo,standard,500,0.962701
+14,this repo,oob,500,0.947606
+14,this repo,standard,2000,0.961700
+14,this repo,oob,2000,0.939599
+14,scikit-learn,standard,67,0.971521
+14,scikit-learn,oob,67,0.963464
+14,scikit-learn,standard,500,0.967210
+14,scikit-learn,oob,500,0.953895
+14,scikit-learn,standard,2000,0.967908
+14,scikit-learn,oob,2000,0.952405
+15,this repo,standard,67,0.986960
+15,this repo,oob,67,0.974888
+15,this repo,standard,500,0.986953
+15,this repo,oob,500,0.967755
+15,this repo,standard,2000,0.985457
+15,this repo,oob,2000,0.961184
+15,scikit-learn,standard,67,0.989493
+15,scikit-learn,oob,67,0.977835
+15,scikit-learn,standard,500,0.987259
+15,scikit-learn,oob,500,0.963882
+15,scikit-learn,standard,2000,0.987261
+15,scikit-learn,oob,2000,0.961717
+16,this repo,standard,67,0.974844
+16,this repo,oob,67,0.967947
+16,this repo,standard,500,0.971641
+16,this repo,oob,500,0.954406
+16,this repo,standard,2000,0.973234
+16,this repo,oob,2000,0.953606
+16,scikit-learn,standard,67,0.977149
+16,scikit-learn,oob,67,0.966508
+16,scikit-learn,standard,500,0.978240
+16,scikit-learn,oob,500,0.959430
+16,scikit-learn,standard,2000,0.979136
+16,scikit-learn,oob,2000,0.957732
+17,this repo,standard,67,0.962391
+17,this repo,oob,67,0.937110
+17,this repo,standard,500,0.964983
+17,this repo,oob,500,0.939097
+17,this repo,standard,2000,0.967188
+17,this repo,oob,2000,0.934641
+17,scikit-learn,standard,67,0.969395
+17,scikit-learn,oob,67,0.945500
+17,scikit-learn,standard,500,0.969789
+17,scikit-learn,oob,500,0.937338
+17,scikit-learn,standard,2000,0.970291
+17,scikit-learn,oob,2000,0.937637
+18,this repo,standard,67,0.986844
+18,this repo,oob,67,0.978577
+18,this repo,standard,500,0.986755
+18,this repo,oob,500,0.971075
+18,this repo,standard,2000,0.987553
+18,this repo,oob,2000,0.969362
+18,scikit-learn,standard,67,0.989039
+18,scikit-learn,oob,67,0.976784
+18,scikit-learn,standard,500,0.988650
+18,scikit-learn,oob,500,0.971102
+18,scikit-learn,standard,2000,0.988749
+18,scikit-learn,oob,2000,0.972561
+19,this repo,standard,67,0.985548
+19,this repo,oob,67,0.972965
+19,this repo,standard,500,0.983131
+19,this repo,oob,500,0.954557
+19,this repo,standard,2000,0.982030
+19,this repo,oob,2000,0.950957
+19,scikit-learn,standard,67,0.987037
+19,scikit-learn,oob,67,0.968247
+19,scikit-learn,standard,500,0.987236
+19,scikit-learn,oob,500,0.960457
+19,scikit-learn,standard,2000,0.987436
+19,scikit-learn,oob,2000,0.960353

@@ -1,0 +1,109 @@
+50 repetitions. Cells: mean [2.5th, 97.5th percentile over repetitions]; mad_ratio: median instead of mean.
+
+## A. Forest size
+                            mad_benign         mad_malignant           mad_ratio              flag_gt3             flag_gt10     top5_benign_share
+n_trees variant                                                                                                                                   
+100     standard  0.044 [0.000, 0.096]  3.305 [1.300, 4.902]    78.3 [26.6, inf]  0.303 [0.141, 0.367]  0.185 [0.065, 0.265]  0.936 [0.370, 1.000]
+        oob       0.075 [0.017, 0.135]  3.348 [1.490, 4.942]  41.1 [20.9, 208.5]  0.284 [0.248, 0.327]  0.171 [0.131, 0.251]  0.984 [0.860, 1.000]
+250     standard  0.043 [0.005, 0.093]  3.377 [1.298, 4.652]  75.5 [31.0, 686.8]  0.320 [0.266, 0.392]  0.201 [0.152, 0.295]  0.987 [0.889, 1.000]
+        oob       0.065 [0.020, 0.116]  3.661 [1.481, 4.924]  55.0 [28.5, 209.2]  0.295 [0.251, 0.331]  0.179 [0.141, 0.238]  0.993 [0.934, 1.000]
+500     standard  0.043 [0.006, 0.079]  3.377 [1.435, 4.602]  77.7 [36.4, 450.2]  0.317 [0.278, 0.355]  0.196 [0.151, 0.293]  0.990 [0.926, 1.000]
+        oob       0.058 [0.016, 0.102]  3.706 [1.532, 5.078]  61.5 [29.5, 279.4]  0.305 [0.265, 0.338]  0.186 [0.150, 0.248]  0.999 [0.971, 1.000]
+1000    standard  0.045 [0.008, 0.079]  3.398 [1.480, 4.781]  72.9 [33.1, 408.6]  0.312 [0.273, 0.353]  0.192 [0.151, 0.259]  0.990 [0.889, 1.000]
+        oob       0.054 [0.013, 0.093]  3.798 [1.624, 5.425]  65.6 [36.6, 335.3]  0.308 [0.277, 0.348]  0.190 [0.152, 0.257]  0.999 [1.000, 1.000]
+
+                    reliability_benign reliability_malignant          top5_jaccard
+n_trees variant                                                                   
+100     standard  0.935 [0.776, 0.991]  0.987 [0.977, 0.993]  0.837 [0.707, 0.931]
+        oob       0.745 [0.646, 0.823]  0.948 [0.933, 0.961]  0.708 [0.588, 0.805]
+250     standard  0.961 [0.854, 0.995]  0.994 [0.988, 0.997]  0.881 [0.800, 1.000]
+        oob       0.827 [0.713, 0.884]  0.977 [0.969, 0.983]  0.800 [0.656, 0.930]
+500     standard  0.979 [0.903, 0.997]  0.997 [0.994, 0.998]  0.906 [0.819, 1.000]
+        oob       0.877 [0.783, 0.929]  0.988 [0.983, 0.991]  0.840 [0.742, 1.000]
+1000    standard  0.986 [0.928, 0.998]  0.998 [0.997, 0.999]  0.927 [0.819, 1.000]
+        oob       0.915 [0.835, 0.953]  0.994 [0.992, 0.995]  0.879 [0.761, 1.000]
+  repetitions with a benign MAD of exactly 0: {(100, 'standard'): 4}
+  mad_ratio, ['n_trees'] (100,): oob / standard = median 0.56 [0.00, 0.93]; higher/tie/lower in 0/0/50
+  mad_ratio, ['n_trees'] (250,): oob / standard = median 0.68 [0.23, 0.93]; higher/tie/lower in 1/0/49
+  mad_ratio, ['n_trees'] (500,): oob / standard = median 0.79 [0.43, 1.00]; higher/tie/lower in 1/0/49
+  mad_ratio, ['n_trees'] (1000,): oob / standard = median 0.93 [0.69, 1.09]; higher/tie/lower in 11/0/39
+  flag_gt3, ['n_trees'] (100,): oob - standard = -0.019 [-0.095, 0.175]; higher/tie/lower in 5/0/45
+  flag_gt3, ['n_trees'] (250,): oob - standard = -0.026 [-0.067, -0.000]; higher/tie/lower in 1/1/48
+  flag_gt3, ['n_trees'] (500,): oob - standard = -0.012 [-0.036, 0.009]; higher/tie/lower in 4/2/44
+  flag_gt3, ['n_trees'] (1000,): oob - standard = -0.004 [-0.027, 0.010]; higher/tie/lower in 16/2/32
+  reliability_benign, ['n_trees'] (100,): oob - standard = -0.189 [-0.249, -0.082]; higher/tie/lower in 0/0/50
+  reliability_benign, ['n_trees'] (250,): oob - standard = -0.134 [-0.213, -0.055]; higher/tie/lower in 0/0/50
+  reliability_benign, ['n_trees'] (500,): oob - standard = -0.102 [-0.171, -0.061]; higher/tie/lower in 0/0/50
+  reliability_benign, ['n_trees'] (1000,): oob - standard = -0.071 [-0.124, -0.039]; higher/tie/lower in 0/0/50
+  reliability_malignant, ['n_trees'] (100,): oob - standard = -0.039 [-0.046, -0.029]; higher/tie/lower in 0/0/50
+  reliability_malignant, ['n_trees'] (250,): oob - standard = -0.017 [-0.024, -0.011]; higher/tie/lower in 0/0/50
+  reliability_malignant, ['n_trees'] (500,): oob - standard = -0.009 [-0.013, -0.006]; higher/tie/lower in 0/0/50
+  reliability_malignant, ['n_trees'] (1000,): oob - standard = -0.004 [-0.006, -0.003]; higher/tie/lower in 0/0/50
+
+## B. Duplicate rows (500 trees, equal class counts)
+                                    mad_benign         mad_malignant          mad_ratio              flag_gt3             flag_gt10     top5_benign_share
+data            variant                                                                                                                                  
+with duplicates standard  0.068 [0.008, 0.134]  1.758 [0.722, 3.275]  25.2 [6.7, 274.1]  0.293 [0.260, 0.334]  0.176 [0.132, 0.234]  0.844 [0.513, 1.000]
+                oob       0.084 [0.021, 0.150]  1.948 [0.812, 3.746]  20.7 [6.8, 141.6]  0.288 [0.241, 0.329]  0.173 [0.136, 0.232]  0.863 [0.624, 1.000]
+distinct rows   standard  0.414 [0.270, 0.561]  3.357 [1.762, 4.760]    8.1 [4.1, 12.0]  0.252 [0.217, 0.286]  0.126 [0.100, 0.173]  0.727 [0.457, 0.889]
+                oob       0.480 [0.302, 0.634]  3.647 [1.889, 5.268]    7.9 [3.6, 12.1]  0.258 [0.218, 0.295]  0.135 [0.107, 0.183]  0.792 [0.469, 0.987]
+  mad_ratio, ['variant'] ('oob',): distinct rows / with duplicates = median 0.35 [0.05, 1.16]; higher/tie/lower in 4/0/46
+  mad_ratio, ['variant'] ('standard',): distinct rows / with duplicates = median 0.29 [0.03, 1.34]; higher/tie/lower in 5/0/45
+  flag_gt3, ['variant'] ('oob',): distinct rows - with duplicates = -0.029 [-0.066, 0.022]; higher/tie/lower in 10/1/39
+  flag_gt3, ['variant'] ('standard',): distinct rows - with duplicates = -0.042 [-0.095, -0.006]; higher/tie/lower in 0/0/50
+
+## C. Planted label errors (500 trees)
+                                auc_within_class            auc_pooled        precision_at_k
+noise score                                                                                 
+0.05  standard, normalized  0.975 [0.953, 0.993]  0.954 [0.912, 0.981]  0.497 [0.353, 0.670]
+      standard, raw         0.975 [0.953, 0.993]  0.956 [0.926, 0.975]  0.486 [0.382, 0.559]
+      oob, normalized       0.950 [0.928, 0.967]  0.924 [0.884, 0.953]  0.349 [0.265, 0.441]
+      oob, raw              0.950 [0.928, 0.967]  0.935 [0.907, 0.952]  0.358 [0.271, 0.441]
+      OOB vote baseline     0.991 [0.978, 0.997]  0.993 [0.983, 0.998]  0.834 [0.765, 0.882]
+0.10  standard, normalized  0.919 [0.880, 0.957]  0.877 [0.831, 0.924]  0.568 [0.422, 0.662]
+      standard, raw         0.919 [0.880, 0.957]  0.887 [0.855, 0.928]  0.569 [0.503, 0.629]
+      oob, normalized       0.882 [0.842, 0.924]  0.832 [0.787, 0.880]  0.423 [0.342, 0.511]
+      oob, raw              0.882 [0.842, 0.924]  0.862 [0.829, 0.908]  0.449 [0.386, 0.523]
+      OOB vote baseline     0.989 [0.977, 0.996]  0.991 [0.983, 0.997]  0.877 [0.838, 0.923]
+  auc_within_class, ['noise'] (0.05,): oob, normalized - standard, normalized = -0.026 [-0.040, -0.016]; higher/tie/lower in 0/0/50
+  auc_within_class, ['noise'] (0.1,): oob, normalized - standard, normalized = -0.037 [-0.050, -0.026]; higher/tie/lower in 0/0/50
+  auc_within_class, ['noise'] (0.05,): oob, normalized - OOB vote baseline = -0.041 [-0.062, -0.026]; higher/tie/lower in 0/0/50
+  auc_within_class, ['noise'] (0.1,): oob, normalized - OOB vote baseline = -0.107 [-0.147, -0.063]; higher/tie/lower in 0/0/50
+  precision_at_k, ['noise'] (0.05,): oob, normalized - standard, normalized = -0.148 [-0.310, 0.000]; higher/tie/lower in 0/5/45
+  precision_at_k, ['noise'] (0.1,): oob, normalized - standard, normalized = -0.145 [-0.206, -0.074]; higher/tie/lower in 0/1/49
+  precision_at_k, ['noise'] (0.05,): oob, normalized - OOB vote baseline = -0.485 [-0.588, -0.330]; higher/tie/lower in 0/0/50
+  precision_at_k, ['noise'] (0.1,): oob, normalized - OOB vote baseline = -0.454 [-0.544, -0.342]; higher/tie/lower in 0/0/50
+
+## D. Held-out rows, label-free (500 trees)
+49 of 50 splits have at least one error; mean errors per split 3.74
+                                       auc
+score                                     
+vote margin baseline  0.908 [0.808, 0.989]
+standard              0.890 [0.754, 0.968]
+oob                   0.889 [0.754, 0.968]
+  auc,  all: oob - standard = -0.001 [-0.007, 0.002]; higher/tie/lower in 8/22/19
+  auc,  all: oob - vote margin baseline = -0.019 [-0.102, 0.045]; higher/tie/lower in 16/1/32
+
+## E. Exploratory: tree count and cross-check, 5% label errors (20 repetitions)
+                                   auc_within_class
+forest       variant  n_trees                      
+this repo    standard 67       0.978 [0.962, 0.994]
+             oob      67       0.966 [0.942, 0.978]
+             standard 500      0.978 [0.964, 0.995]
+             oob      500      0.954 [0.940, 0.970]
+             standard 2000     0.978 [0.963, 0.995]
+             oob      2000     0.951 [0.936, 0.969]
+scikit-learn standard 67       0.981 [0.967, 0.996]
+             oob      67       0.967 [0.949, 0.979]
+             standard 500      0.981 [0.968, 0.996]
+             oob      500      0.957 [0.938, 0.974]
+             standard 2000     0.981 [0.968, 0.996]
+             oob      2000     0.955 [0.939, 0.971]
+ this repo:
+  auc_within_class, ['n_trees'] (67,): oob - standard = -0.012 [-0.027, -0.003]; higher/tie/lower in 0/0/20
+  auc_within_class, ['n_trees'] (500,): oob - standard = -0.023 [-0.030, -0.015]; higher/tie/lower in 0/0/20
+  auc_within_class, ['n_trees'] (2000,): oob - standard = -0.026 [-0.036, -0.017]; higher/tie/lower in 0/0/20
+ scikit-learn:
+  auc_within_class, ['n_trees'] (67,): oob - standard = -0.015 [-0.026, -0.006]; higher/tie/lower in 0/0/20
+  auc_within_class, ['n_trees'] (500,): oob - standard = -0.024 [-0.035, -0.015]; higher/tie/lower in 0/0/20
+  auc_within_class, ['n_trees'] (2000,): oob - standard = -0.026 [-0.035, -0.016]; higher/tie/lower in 0/0/20

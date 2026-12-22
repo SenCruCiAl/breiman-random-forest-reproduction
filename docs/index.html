@@ -81,6 +81,7 @@
       <a href="https://github.com/SenCruCiAl/breiman-random-forest-reproduction">Source on GitHub</a>
       <a href="https://github.com/SenCruCiAl/breiman-random-forest-reproduction/blob/main/REPORT.md">Full report</a>
       <a href="https://github.com/SenCruCiAl/breiman-random-forest-reproduction/blob/main/README2.md">Part 2: Gini vs. entropy</a>
+      <a href="https://github.com/SenCruCiAl/breiman-random-forest-reproduction/blob/main/README3.md">Part 3: OOB proximity</a>
     </div>
   </header>
 
@@ -137,9 +138,13 @@
       <tr><td>Trees per pair used, mean</td><td class="num">100</td><td class="num">13.4</td></tr>
     </tbody>
   </table>
-  <div class="note">The hypothesis is only half right. In-bag counting explains about half of the MAD gap, but the flag
-    rate barely moves, so the per-class normalisation is still the main problem. The report recommends a per-class
-    top-5% cutoff instead of a fixed threshold.</div>
+  <div class="note">The hypothesis is only half right. In this single 100-tree run the MAD gap halves, but the flag
+    rate barely moves. The report recommends a per-class top-5% cutoff instead of a fixed threshold.</div>
+  <p>Part 3 repeated this over 50 splits. The gain is mostly a small-forest effect: the MAD ratio falls by 44% with 100
+    trees but only 7% with 1000. Duplicate benign rows explain more of the gap, and out-of-bag proximity is worse at
+    finding planted label errors.</p>
+  <figure><img src="figures/oob_proximity_study.png" alt="MAD ratio by forest size, MAD ratio with and without duplicate rows, and AUC for planted label errors" loading="lazy">
+    <figcaption><b>Figure 5.</b> Part 3 over 50 repetitions. Bars cover the central 95% of repetitions.</figcaption></figure>
 
   <h2><span class="n">04</span>What was checked</h2>
   <table>

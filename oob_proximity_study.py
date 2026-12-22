@@ -3,6 +3,7 @@
 Four experiments on Wisconsin Breast Cancer (see README3.md for hypotheses and results):
   A. robustness and forest size   B. duplicate rows as a cause of the benign MAD collapse
   C. planted label errors (ground truth)   D. held-out rows, label-free
+plus E, an exploratory follow-up to C on the number of trees.
 Every comparison is paired: both proximity definitions are read off the same forest.
 """
 import os
@@ -23,6 +24,8 @@ N_REPEATS = 50
 SIZES = (100, 250, 500, 1000)   # experiment A, nested prefixes of one forest
 N_TREES = 500                   # experiments B, C, D
 NOISE = (0.05, 0.10)            # experiment C, fraction of each class whose label is flipped
+N_REPEATS_E = 20                # experiment E (exploratory)
+SIZES_E = (67, 500, 2000)       # 67 ~ 500 * 0.135, the jointly-OOB trees per pair at 500
 OUT_DIR = "results"
 VARIANTS = ("standard", "oob")
 
@@ -201,7 +204,36 @@ def exp_d(r, X, y):
     return rows
 
 
-EXPERIMENTS = {"a_forest_size": exp_a, "b_duplicates": exp_b, "c_label_noise": exp_c, "d_held_out": exp_d}
+def exp_e(r, X, y):
+    """Exploratory, added after seeing C: is OOB worse only because it averages fewer trees, or
+    because of a bug here? Vary the tree count, and repeat on scikit-learn's forest as a cross-check."""
+    if r >= N_REPEATS_E:
+        return []
+    from sklearn.ensemble import RandomForestClassifier
+    rng = np.random.default_rng([r, 3, 5])  # same flips as experiment C at 5%
+    flipped = np.zeros(len(y), dtype=bool)
+    for c in (0, 1):
+        idx = np.where(y == c)[0]
+        flipped[rng.choice(idx, round(0.05 * len(idx)), replace=False)] = True
+    given = np.where(flipped, 1 - y, y)
+    trees = train_forest(X, given, n_trees=max(SIZES_E), seed=[r, 5])
+    skl = RandomForestClassifier(max(SIZES_E), max_features=3, random_state=r).fit(X, given)
+    skl_oob = np.ones((len(y), max(SIZES_E)), dtype=bool)
+    for t, idx in enumerate(skl.estimators_samples_):
+        skl_oob[idx, t] = False
+    rows = []
+    for name, leaves, oob in (("this repo", leaf_matrix(trees, X), oob_mask(trees, len(y))),
+                              ("scikit-learn", skl.apply(X), skl_oob)):
+        for b, ps in proximities(leaves, oob, SIZES_E):
+            for v, p in ps.items():
+                s = compute_raw_outlier_scores(p, given)
+                rows.append({"repeat": r, "forest": name, "variant": v, "n_trees": b,
+                             "auc_within_class": np.mean([auc(s[given == c], flipped[given == c]) for c in (0, 1)])})
+    return rows
+
+
+EXPERIMENTS = {"a_forest_size": exp_a, "b_duplicates": exp_b, "c_label_noise": exp_c, "d_held_out": exp_d,
+               "e_tree_count": exp_e}
 
 
 def mean_range(v, digits=3):
@@ -218,22 +250,31 @@ def summarize(frames):
         g = df.groupby(keys, sort=False)
         return pd.DataFrame({c: g[c].apply(
             lambda v, c=c: mean_range(v) if c != "mad_ratio" else
-            "{:.1f} [{:.1f}, {:.1f}]".format(*np.percentile(v, [50, 2.5, 97.5]))) for c in cols}).to_string()
+            "{:.1f} [{:.1f}, {:.1f}]".format(*np.percentile(v, [50, 2.5, 97.5], method="nearest"))) for c in cols}).to_string()
 
     def paired(df, keys, col, name, a, b):
         """Paired difference a - b, and how many repetitions favour each side."""
         w = df[df[name].isin([a, b])].pivot_table(index=["repeat"] + keys, columns=name, values=col)
-        d = (w[a] - w[b]).dropna()
         lines = []
+        if col == "mad_ratio":  # can be infinite (benign MAD of 0), so compare by quotient and median
+            q = w[a] / w[b]
+            for k, v in q.groupby(keys):
+                lo, mid, hi = np.percentile(v, [2.5, 50, 97.5], method="nearest")
+                lines.append(f"  {col}, {keys} {k}: {a} / {b} = median {mid:.2f} [{lo:.2f}, {hi:.2f}]; "
+                             f"higher/tie/lower in {np.sum(v > 1)}/{np.sum(v == 1)}/{np.sum(v < 1)}")
+            return lines
+        d = (w[a] - w[b]).dropna()
         for k, v in (d.groupby(keys) if keys else [("all", d)]):
             lines.append(f"  {col}, {keys or ''} {k}: {a} - {b} = {mean_range(v)}; "
                          f"higher/tie/lower in {np.sum(v > 0)}/{np.sum(v == 0)}/{np.sum(v < 0)}")
         return lines
 
-    a, b, c, d = (frames[k] for k in EXPERIMENTS)
+    a, b, c, d, e = (frames[k] for k in EXPERIMENTS)
     scale = ["mad_benign", "mad_malignant", "mad_ratio", "flag_gt3", "flag_gt10", "top5_benign_share"]
     out += ["", "## A. Forest size", table(a, ["n_trees", "variant"], scale), "",
             table(a, ["n_trees", "variant"], ["reliability_benign", "reliability_malignant", "top5_jaccard"])]
+    zero = a[a.mad_benign == 0].groupby(["n_trees", "variant"]).size()
+    out.append(f"  repetitions with a benign MAD of exactly 0: {zero.to_dict() or 'none'}")
     for col in ("mad_ratio", "flag_gt3", "reliability_benign", "reliability_malignant"):
         out += paired(a, ["n_trees"], col, "variant", "oob", "standard")
     out += ["", f"## B. Duplicate rows ({N_TREES} trees, equal class counts)", table(b, ["data", "variant"], scale)]
@@ -250,15 +291,22 @@ def summarize(frames):
             f"mean errors per split {d.groupby('repeat').n_errors.first().mean():.2f}", table(ok, ["score"], ["auc"])]
     out += paired(ok, [], "auc", "score", "oob", "standard")
     out += paired(ok, [], "auc", "score", "oob", "vote margin baseline")
+    out += ["", f"## E. Exploratory: tree count and cross-check, 5% label errors ({N_REPEATS_E} repetitions)",
+            table(e, ["forest", "variant", "n_trees"], ["auc_within_class"])]
+    for forest, g in e.groupby("forest", sort=False):
+        out += [f" {forest}:"] + paired(g, ["n_trees"], "auc_within_class", "variant", "oob", "standard")
     return "\n".join(out)
 
 
 if __name__ == "__main__":
     os.makedirs(OUT_DIR, exist_ok=True)
-    if "--summary-only" not in sys.argv:
+    only = sys.argv[1:]  # e.g. "e_tree_count" to rerun one experiment, "summary" to rebuild the tables
+    if only != ["summary"]:
         X, y = load_wbc(verbose=True)
         with Pool() as pool:
             for name, fn in EXPERIMENTS.items():
+                if only and name not in only:
+                    continue
                 reps = pool.starmap(fn, [(r, X, y) for r in range(N_REPEATS)], chunksize=1)
                 pd.DataFrame([row for rep in reps for row in rep]).to_csv(
                     os.path.join(OUT_DIR, f"oob_proximity_{name}.csv"), index=False, float_format="%.6f")

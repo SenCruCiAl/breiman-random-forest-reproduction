@@ -19,6 +19,10 @@ split criterion matters by comparing Gini impurity with entropy under the
 same paper protocol. The two give no detectable difference in error, though
 they build visibly different trees.
 
+**Part 3, a second follow-up:** [`README3.md`](README3.md) tests whether
+out-of-bag proximities repair the outlier measure. They don't: the gain fades
+in larger forests, and they find planted label errors less well.
+
 ## Overview
 
 Implemented from first principles (NumPy only, no `sklearn.ensemble`):
@@ -52,6 +56,10 @@ Trees are CART-style: Gini impurity, fully grown (`max_depth=None`,
 ├── README2.md               # Part 2: Gini vs. entropy follow-up study
 ├── split_criteria.py        # Part 2: tree/forest with selectable split criterion
 ├── criterion_comparison.py  # Part 2: paired Gini vs. entropy comparison
+├── oob_proximity_study.py   # Part 3: OOB vs. standard proximity, five experiments
+├── plot_oob_proximity.py    # Part 3: figure
+├── README3.md               # Part 3: design, results and process
+├── data/                    # Bundled dataset, with source and licence
 ├── tests/                   # Fast synthetic-data checks (pytest, run in CI)
 ├── docs/index.html          # Project page (deployed by .github/workflows/pages.yml)
 ├── requirements.txt
@@ -73,8 +81,9 @@ This is the *original* 9-feature WBC dataset, **not** the 30-feature
 Wisconsin Diagnostic (WDBC) dataset bundled with
 `sklearn.datasets.load_breast_cancer()`.
 
-`load_wbc()` fetches the dataset through `ucimlrepo`. If the UCI API can't be
-reached, it falls back to a GitHub mirror of the same file. The mirror was
+`load_wbc()` reads the bundled copy in [`data/`](data/README.md). If that file
+is missing, it fetches the dataset through `ucimlrepo`, then falls back to the
+GitHub mirror the bundled copy came from. The mirror was
 checked against UCI's published statistics and against the independent CRAN
 `mlbench` copy, and has identical features and labels. Each run prints which
 source it used.
@@ -103,6 +112,9 @@ the definition in Hastie, Tibshirani & Friedman, *ESL* §15.3.3). Restricting
 proximities to jointly out-of-bag pairs halves the benign/malignant MAD gap
 (78.3× → 38.9×) but barely changes the flag rate at > 3 (28.0% → 25.1%). So
 in-bag counting is only part of the outlier-score problem; see REPORT §7.4.
+This is a single 100-tree run. Over 50 splits, the MAD gain shrinks to about 7%
+at 1000 trees ([Part 3](README3.md)).
+
 
 ### Comparison with Breiman (2001), Table 2
 
@@ -232,8 +244,8 @@ the global top 5% of normalized outlier score.
 - Rows with missing values are dropped (683 rows). The paper reports 699
   rows and doesn't describe how it handled the missing values.
 - Adaboost is not reimplemented. Its 3.2% is quoted from the paper.
-- Outlier scores are computed on the training set only. There is no
-  test-set proximity cross-check.
+- Outlier scores here are computed on the training set only. Part 3 adds
+  held-out and planted-error checks.
 - Per-class median/MAD normalization makes scores incomparable across
   classes on this dataset: the benign MAD is 0.042 and the malignant MAD is
   3.32. As a result, a global cutoff flags only benign samples.
@@ -249,6 +261,7 @@ python random_forest.py     # data, bootstrap check, OOB error, test accuracy (~
 python proximity.py         # proximity matrix checks and outlier scores (~3 s)
 python generate_plots.py    # writes figures/*.png
 python paper_comparison.py  # Breiman (2001) protocol vs. Table 2 (~7 min)
+python oob_proximity_study.py  # Part 3 (~12 min on 4 cores)
 ```
 
 ## References

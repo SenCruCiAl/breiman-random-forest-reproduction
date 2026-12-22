@@ -335,6 +335,11 @@ the per-class top-5% recommendation stands. OOB proximities are also noisier
 here: a pair is jointly out-of-bag in only 13.4 of 100 trees on average
 (minimum 1), so a larger forest would be needed before relying on them.
 
+**Update from Part 3 ([`README3.md`](README3.md)).** Over 50 splits, "about
+half" holds only for small forests: the median reduction is 44% at 100 trees
+and 7% at 1000. Duplicate benign rows explain more of the gap. Part 3 also
+supplies the out-of-sample check that §6 (item 5) and §8 list as missing.
+
 ## 8. Conclusion
 
 The from-scratch implementation reproduces the core Random Forest mechanisms,
