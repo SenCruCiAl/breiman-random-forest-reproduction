@@ -1,4 +1,4 @@
-"""Part 3 figure, drawn from the recorded CSV files in results/ (no recomputation)."""
+"""WBC pilot figure, drawn from the recorded CSV files in results/ (no recomputation)."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

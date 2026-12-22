@@ -14,6 +14,11 @@ Part 2 tests that choice. The question is:
 The Part 1 code and results are left unchanged. Everything in this study
 lives in its own files and reuses Part 1 only through imports.
 
+> **Update from [Part 3](README3.md), which repeats this study on eight datasets.** The main finding holds.
+> Three points below need care: the confidence intervals and p-values treat overlapping splits as
+> independent, so the intervals are about 3.5 times too narrow; "confirmed" in finding 4 is too strong;
+> and the ≈2% figure in finding 2 comes from a theoretical analysis, so it isn't directly comparable.
+
 ## What carries over from Part 1
 
 - **Data:** Wisconsin Breast Cancer (Original), 683 complete rows, 9

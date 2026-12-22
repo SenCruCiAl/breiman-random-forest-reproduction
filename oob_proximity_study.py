@@ -1,6 +1,6 @@
-"""Part 3: does out-of-bag (OOB) proximity fix the proximity outlier measure?
+"""WBC pilot: does out-of-bag (OOB) proximity fix the proximity outlier measure?
 
-Four experiments on Wisconsin Breast Cancer (see README3.md for hypotheses and results):
+Four experiments on Wisconsin Breast Cancer (see README3_WBC_PILOT.md for hypotheses and results):
   A. robustness and forest size   B. duplicate rows as a cause of the benign MAD collapse
   C. planted label errors (ground truth)   D. held-out rows, label-free
 plus E, an exploratory follow-up to C on the number of trees.

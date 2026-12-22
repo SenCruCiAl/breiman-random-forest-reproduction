@@ -1,4 +1,8 @@
-# Part 3: Does Out-of-Bag Proximity Fix the Outlier Measure?
+# Pilot: Does Out-of-Bag Proximity Fix the Outlier Measure?
+
+> **Pilot on one dataset (WBC).** [Part 3](README3.md) repeats its main checks on eight. OOB proximity being
+> worse at finding label errors generalises. The OOB gain fading with forest size, and about 30% of rows
+> scoring above 3, do not.
 
 **Short answer: no.** The apparent gain from out-of-bag (OOB) proximity mostly disappears in larger
 forests, and OOB proximity is *worse* at finding planted label errors. Duplicate benign rows are a

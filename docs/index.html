@@ -81,7 +81,7 @@
       <a href="https://github.com/SenCruCiAl/breiman-random-forest-reproduction">Source on GitHub</a>
       <a href="https://github.com/SenCruCiAl/breiman-random-forest-reproduction/blob/main/REPORT.md">Full report</a>
       <a href="https://github.com/SenCruCiAl/breiman-random-forest-reproduction/blob/main/README2.md">Part 2: Gini vs. entropy</a>
-      <a href="https://github.com/SenCruCiAl/breiman-random-forest-reproduction/blob/main/README3.md">Part 3: OOB proximity</a>
+      <a href="https://github.com/SenCruCiAl/breiman-random-forest-reproduction/blob/main/README3.md">Part 3: eight datasets</a>
     </div>
   </header>
 
@@ -115,15 +115,20 @@
       100 paired repetitions. Most repetitions tie exactly; the rest split roughly evenly.</figcaption>
   </figure>
 
+  <p>Part 3 repeated this on eight datasets. No dataset showed a difference, but with error margins corrected for
+    overlapping splits, only breast cancer is precise enough to call the criteria equivalent.</p>
+  <figure><img src="figures/multi_dataset_study.png" alt="Entropy minus Gini error on eight datasets, and AUC for planted label errors by method" loading="lazy">
+    <figcaption><b>Figure 3.</b> Left: Gini vs. entropy on eight datasets. Right: finding planted label errors, covered in section 03.</figcaption></figure>
+
   <h2><span class="n">03</span>Proximity-based outliers, and where they go wrong</h2>
   <p>The extension, taken from Breiman and Cutler's later documentation rather than the 2001 paper, scores how
     rarely each row shares a leaf with others of its class. The proximity matrix is structurally right: within-class
     proximity is 0.681 against 0.008 across classes.</p>
   <div class="pair">
     <figure><img src="figures/proximity_heatmap.png" alt="Proximity heatmap, rows sorted by class" loading="lazy">
-      <figcaption><b>Figure 3.</b> Proximity matrix, rows sorted by class.</figcaption></figure>
+      <figcaption><b>Figure 4.</b> Proximity matrix, rows sorted by class.</figcaption></figure>
     <figure><img src="figures/proximity_mds.png" alt="Two-dimensional MDS embedding of one minus proximity" loading="lazy">
-      <figcaption><b>Figure 4.</b> MDS of 1 − proximity; flagged rows marked.</figcaption></figure>
+      <figcaption><b>Figure 5.</b> MDS of 1 − proximity; flagged rows marked.</figcaption></figure>
   </div>
   <p>The outlier score does not hold up as cleanly. The benign class is so tight that its median absolute deviation is
     78 times smaller than the malignant one, so a threshold of 3 flags 28% of all rows. One suspected cause is that
@@ -140,11 +145,11 @@
   </table>
   <div class="note">The hypothesis is only half right. In this single 100-tree run the MAD gap halves, but the flag
     rate barely moves. The report recommends a per-class top-5% cutoff instead of a fixed threshold.</div>
-  <p>Part 3 repeated this over 50 splits. The gain is mostly a small-forest effect: the MAD ratio falls by 44% with 100
+  <p>A pilot repeated this over 50 splits. The gain is mostly a small-forest effect: the MAD ratio falls by 44% with 100
     trees but only 7% with 1000. Duplicate benign rows explain more of the gap, and out-of-bag proximity is worse at
     finding planted label errors.</p>
   <figure><img src="figures/oob_proximity_study.png" alt="MAD ratio by forest size, MAD ratio with and without duplicate rows, and AUC for planted label errors" loading="lazy">
-    <figcaption><b>Figure 5.</b> Part 3 over 50 repetitions. Bars cover the central 95% of repetitions.</figcaption></figure>
+    <figcaption><b>Figure 6.</b> The pilot over 50 repetitions. Bars cover the central 95% of repetitions.</figcaption></figure>
 
   <h2><span class="n">04</span>What was checked</h2>
   <table>

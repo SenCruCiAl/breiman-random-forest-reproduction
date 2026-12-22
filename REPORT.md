@@ -252,7 +252,11 @@ are spread out. The flagged outliers are covered in §7.
 6. **No outlier-vs-error correlation claim.** Train-set misclassification is
    trivially 0/546, so comparing flags against misclassified rows on the same
    set tests nothing. This is a scoped limitation, not evidence either way.
-7. **Scale.** The dense n × n proximity matrix is O(n²) in memory. That is
+7. **Trees are not always fully grown.** A node becomes a leaf when every
+   drawn feature is constant there. On WBC this leaves about 2% in-bag error
+   per tree at F = 1 and changes forest error very little; on other datasets
+   it matters more ([`README3.md`](README3.md)).
+8. **Scale.** The dense n × n proximity matrix is O(n²) in memory. That is
    fine at n = 546, but larger n wasn't tested.
 
 ## 7. Custom extension: proximity-based outlier detection
@@ -335,9 +339,9 @@ the per-class top-5% recommendation stands. OOB proximities are also noisier
 here: a pair is jointly out-of-bag in only 13.4 of 100 trees on average
 (minimum 1), so a larger forest would be needed before relying on them.
 
-**Update from Part 3 ([`README3.md`](README3.md)).** Over 50 splits, "about
+**Update from the pilot ([`README3_WBC_PILOT.md`](README3_WBC_PILOT.md)).** Over 50 splits, "about
 half" holds only for small forests: the median reduction is 44% at 100 trees
-and 7% at 1000. Duplicate benign rows explain more of the gap. Part 3 also
+and 7% at 1000. Duplicate benign rows explain more of the gap. The pilot also
 supplies the out-of-sample check that §6 (item 5) and §8 list as missing.
 
 ## 8. Conclusion

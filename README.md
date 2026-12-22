@@ -19,9 +19,11 @@ split criterion matters by comparing Gini impurity with entropy under the
 same paper protocol. The two give no detectable difference in error, though
 they build visibly different trees.
 
-**Part 3, a second follow-up:** [`README3.md`](README3.md) tests whether
-out-of-bag proximities repair the outlier measure. They don't: the gain fades
-in larger forests, and they find planted label errors less well.
+**Part 3, the multi-dataset study:** [`README3.md`](README3.md) repeats Part 2
+on eight datasets. Again neither criterion is reliably better, though only
+breast cancer is precise enough to call them equivalent. It also corrects
+Part 2's error margins and documents a flaw in how these trees stop growing.
+A [single-dataset pilot](README3_WBC_PILOT.md) covers out-of-bag proximity.
 
 ## Overview
 
@@ -56,10 +58,15 @@ Trees are CART-style: Gini impurity, fully grown (`max_depth=None`,
 ├── README2.md               # Part 2: Gini vs. entropy follow-up study
 ├── split_criteria.py        # Part 2: tree/forest with selectable split criterion
 ├── criterion_comparison.py  # Part 2: paired Gini vs. entropy comparison
-├── oob_proximity_study.py   # Part 3: OOB vs. standard proximity, five experiments
-├── plot_oob_proximity.py    # Part 3: figure
-├── README3.md               # Part 3: design, results and process
-├── data/                    # Bundled dataset, with source and licence
+├── README3.md               # Part 3: eight-dataset study, compared with Part 2
+├── multi_dataset_study.py   # Part 3: experiments and summary
+├── fast_tree.py             # Part 3: compiled split search, same trees as Part 2
+├── datasets.py              # Part 3: dataset loaders
+├── plot_multi_dataset.py    # Part 3: figure
+├── README3_WBC_PILOT.md     # Pilot: OOB proximity on WBC
+├── oob_proximity_study.py   # Pilot: experiments
+├── plot_oob_proximity.py    # Pilot: figure
+├── data/                    # The eight bundled datasets, with sources
 ├── tests/                   # Fast synthetic-data checks (pytest, run in CI)
 ├── docs/index.html          # Project page (deployed by .github/workflows/pages.yml)
 ├── requirements.txt
@@ -113,7 +120,7 @@ proximities to jointly out-of-bag pairs halves the benign/malignant MAD gap
 (78.3× → 38.9×) but barely changes the flag rate at > 3 (28.0% → 25.1%). So
 in-bag counting is only part of the outlier-score problem; see REPORT §7.4.
 This is a single 100-tree run. Over 50 splits, the MAD gain shrinks to about 7%
-at 1000 trees ([Part 3](README3.md)).
+at 1000 trees ([pilot](README3_WBC_PILOT.md)).
 
 
 ### Comparison with Breiman (2001), Table 2
@@ -244,8 +251,11 @@ the global top 5% of normalized outlier score.
 - Rows with missing values are dropped (683 rows). The paper reports 699
   rows and doesn't describe how it handled the missing values.
 - Adaboost is not reimplemented. Its 3.2% is quoted from the paper.
-- Outlier scores here are computed on the training set only. Part 3 adds
-  held-out and planted-error checks.
+- Outlier scores here are computed on the training set only. The
+  [pilot](README3_WBC_PILOT.md) adds held-out and planted-error checks.
+- Trees stop early at a node where every drawn feature is constant, so they
+  aren't always fully grown. This matters mainly at F = 1 and barely affects
+  WBC ([Part 3](README3.md#problems-found-in-parts-1-and-2)).
 - Per-class median/MAD normalization makes scores incomparable across
   classes on this dataset: the benign MAD is 0.042 and the malignant MAD is
   3.32. As a result, a global cutoff flags only benign samples.
@@ -261,7 +271,8 @@ python random_forest.py     # data, bootstrap check, OOB error, test accuracy (~
 python proximity.py         # proximity matrix checks and outlier scores (~3 s)
 python generate_plots.py    # writes figures/*.png
 python paper_comparison.py  # Breiman (2001) protocol vs. Table 2 (~7 min)
-python oob_proximity_study.py  # Part 3 (~12 min on 4 cores)
+python multi_dataset_study.py  # Part 3 (~25 min on 4 cores)
+python oob_proximity_study.py  # WBC pilot (~12 min on 4 cores)
 ```
 
 ## References
