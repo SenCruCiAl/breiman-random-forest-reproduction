@@ -2,6 +2,7 @@
 
   criterion   Part 2's paired Gini vs. entropy comparison (Breiman 2001, Section 4 protocol)
   audit       Part 2's node-by-node split agreement
+  followup    exploratory checks added after seeing the results
   proximity   the WBC pilot's OOB vs. standard proximity comparison
 """
 import math
@@ -63,6 +64,34 @@ def criterion_repeat(name, r):
     return rows
 
 
+def followup_repeat(name, r):
+    """Exploratory, added after seeing the results. (1) "One tree" is read from the selected forest, so
+    the criteria may be compared at different F: record it at fixed F. (2) These trees stop when every
+    drawn feature is constant in the node; scikit-learn keeps drawing. Record impure leaves, and repeat
+    the comparison with scikit-learn's forest, which is also an independent check."""
+    from sklearn.ensemble import RandomForestClassifier
+    X, y = load(name)
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=TEST_SIZE, random_state=r)
+    rows = []
+    for crit in ("gini", "entropy"):
+        oob_err = {}
+        for label, f in (("F=1", 1), ("F=log2", int(math.log2(X.shape[1]) + 1))):
+            trees = train_forest(X_tr, y_tr, N_TREES, r, f, crit)
+            leaves, oob = leaf_matrix(trees, X_tr), oob_mask(trees, len(y_tr))
+            votes = leaf_votes(trees, leaves)
+            seen = oob.any(axis=1)
+            oob_err[label] = np.mean(majority(votes, oob, len(np.unique(y)))[seen] != y_tr[seen])
+            skl = RandomForestClassifier(N_TREES, criterion=crit, max_features=f, random_state=r).fit(X_tr, y_tr)
+            values = {"one tree": np.mean([np.mean(votes[o, t] != y_tr[o]) for t, o in enumerate(oob.T)]),
+                      "in-bag error of one tree": np.mean((votes != y_tr[:, None])[~oob]),
+                      "scikit-learn forest": np.mean(skl.predict(X_te) != y_te)}
+            rows += [{"dataset": name, "repeat": r, "criterion": crit, "setting": f"{k}, {label}", "error": 100 * v}
+                     for k, v in values.items()]
+        rows.append({"dataset": name, "repeat": r, "criterion": crit, "setting": "chose F=1",
+                     "error": 100.0 * (oob_err["F=1"] <= oob_err["F=log2"])})
+    return rows
+
+
 def audit_dataset(name, f_kind):
     X, y = load(name)
     f = {"1": 1, "log2": int(math.log2(X.shape[1]) + 1), "all": X.shape[1]}[f_kind]
@@ -116,7 +145,7 @@ def corrected_interval(d, level):
     return d.mean() - half, d.mean() + half
 
 
-def summarize(crit, audit, prox):
+def summarize(crit, audit, prox, follow):
     pd.set_option("display.width", 250)
     names, out = list(SHAPES), []
     for s in SETTINGS:
@@ -163,6 +192,13 @@ def summarize(crit, audit, prox):
             w.to_string(index=False, float_format="%.3f"),
             f"Wilcoxon across datasets: oob vs standard p = {wilcoxon(w['auc oob'], w['auc standard']).pvalue:.3f}; "
             f"votes vs standard p = {wilcoxon(w['auc votes'], w['auc standard']).pvalue:.3f}"]
+    out += ["", "## Exploratory follow-up (means over repetitions, %; diff = entropy - gini)"]
+    for s in follow.setting.unique():
+        w = follow[follow.setting == s].pivot_table(index="dataset", columns="criterion", values="error", sort=False)
+        w = w[["gini", "entropy"]].assign(diff=w.entropy - w.gini)
+        p = wilcoxon(w["diff"]).pvalue if w["diff"].abs().max() > 0 else np.nan
+        out += [f"{s}: entropy lower on {(w['diff'] < 0).sum()} of {len(w)}, Wilcoxon p = {p:.3f}",
+                w.T.to_string(float_format="%.2f"), ""]
     return "\n".join(out)
 
 
@@ -174,7 +210,8 @@ if __name__ == "__main__":
     names = list(SHAPES)
     jobs = {"criterion": [(criterion_repeat, n, r) for n in names + ["wbc distinct"] for r in range(N_REPEATS)],
             "audit": [(audit_dataset, n, f) for n in names for f in ("1", "log2", "all")],
-            "proximity": [(proximity_repeat, n, r) for n in names for r in range(PROX_REPEATS)]}
+            "proximity": [(proximity_repeat, n, r) for n in names for r in range(PROX_REPEATS)],
+            "followup": [(followup_repeat, n, r) for n in names for r in range(N_REPEATS)]}
     path = "results/multi_dataset_{}.csv".format
     only = sys.argv[1:]  # e.g. "audit" to rerun one part, "summary" to rebuild the tables
     if only != ["summary"]:
