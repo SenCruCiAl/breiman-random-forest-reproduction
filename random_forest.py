@@ -2,13 +2,18 @@ from decision_tree import DecisionTree, bootstrap_indices
 import numpy as np
 import pandas as pd
 import math
+from pathlib import Path
 from sklearn.model_selection import train_test_split
 from collections import Counter
 
 SEED = 42
 N_TREES = 100
 
-# Mirror of the same UCI file (ID column removed), used only if the UCI API is
+# Bundled copy of the UCI file (ID column removed; see data/README.md), read first so
+# that runs are offline and deterministic.
+LOCAL_CSV = Path(__file__).resolve().parent / "data" / "breast-cancer-wisconsin.csv"
+
+# The bundled file's origin, used only if the bundled file is missing and the UCI API is
 # unreachable. Verified identical to UCI id=15: 699 rows, 458/241 class split,
 # 16 '?' entries, all in Bare Nuclei.
 MIRROR_URL = "https://raw.githubusercontent.com/jbrownlee/Datasets/master/breast-cancer-wisconsin.csv"
@@ -16,15 +21,20 @@ MIRROR_URL = "https://raw.githubusercontent.com/jbrownlee/Datasets/master/breast
 
 def load_wbc(verbose=False):
     """Load Breast Cancer Wisconsin (Original), drop rows with missing values, labels 0=benign 1=malignant."""
-    try:
-        from ucimlrepo import fetch_ucirepo
-        ds = fetch_ucirepo(id=15)
-        X, y = ds.data.features, ds.data.targets.iloc[:, 0]
-        source = "UCI ML Repository (ucimlrepo, id=15)"
-    except Exception:
-        raw = pd.read_csv(MIRROR_URL, header=None, na_values="?")
+    if LOCAL_CSV.exists():
+        raw = pd.read_csv(LOCAL_CSV, header=None, na_values="?")
         X, y = raw.iloc[:, :9], raw.iloc[:, 9]
-        source = f"mirror ({MIRROR_URL})"
+        source = f"bundled copy (data/{LOCAL_CSV.name})"
+    else:
+        try:
+            from ucimlrepo import fetch_ucirepo
+            ds = fetch_ucirepo(id=15)
+            X, y = ds.data.features, ds.data.targets.iloc[:, 0]
+            source = "UCI ML Repository (ucimlrepo, id=15)"
+        except Exception:
+            raw = pd.read_csv(MIRROR_URL, header=None, na_values="?")
+            X, y = raw.iloc[:, :9], raw.iloc[:, 9]
+            source = f"mirror ({MIRROR_URL})"
 
     n_before = len(X)
     mask = X.notna().all(axis=1)

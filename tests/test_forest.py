@@ -8,8 +8,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from decision_tree import DecisionTree, bootstrap_indices  # noqa: E402
+from oob_proximity_study import auc, leaf_matrix, leaf_votes, oob_mask, proximities  # noqa: E402
 from proximity import compute_proximity_matrix  # noqa: E402
-from random_forest import forest_predict, oob_error, train_forest  # noqa: E402
+from random_forest import LOCAL_CSV, forest_predict, load_wbc, oob_error, train_forest  # noqa: E402
 
 
 def _blobs(n=120, seed=0):
@@ -51,3 +52,27 @@ def test_proximity_structure_both_modes():
         assert P.min() >= 0 and P.max() <= 1
         same = (y[:, None] == y[None, :]) & ~np.eye(len(y), dtype=bool)
         assert P[same].mean() > P[y[:, None] != y[None, :]].mean()
+
+
+def test_study3_proximities_match_reference():
+    X, y = _blobs(n=60)
+    trees = train_forest(X, y, n_trees=20, seed=0)
+    leaves, oob = leaf_matrix(trees, X), oob_mask(trees, len(y))
+    assert np.array_equal(leaf_votes(trees, leaves), np.column_stack([t.predict(X) for t, _ in trees]))
+    for size, ps in proximities(leaves, oob, (10, 20)):
+        assert np.allclose(ps["standard"], compute_proximity_matrix(trees[:size], X))
+        assert np.allclose(ps["oob"], compute_proximity_matrix(trees[:size], X, oob_only=True))
+
+
+def test_auc():
+    pos = np.array([False, False, True, True])
+    assert auc(np.array([1, 2, 3, 4]), pos) == 1.0
+    assert auc(np.array([4, 3, 2, 1]), pos) == 0.0
+    assert auc(np.ones(4), pos) == 0.5
+
+
+def test_bundled_dataset_matches_published_counts():
+    assert LOCAL_CSV.exists()
+    X, y = load_wbc()
+    assert X.shape == (683, 9) and list(np.bincount(y)) == [444, 239]
+    assert X.min() == 1 and X.max() == 10
