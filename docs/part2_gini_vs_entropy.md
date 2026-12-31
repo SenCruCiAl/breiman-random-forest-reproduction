@@ -1,7 +1,7 @@
 # Part 2: Gini vs. Entropy, a Follow-Up Study
 
 This is the second stage of the Breiman Random Forest reproduction. Part 1
-([`README.md`](README.md), [`REPORT.md`](REPORT.md)) rebuilt Random Forests
+([`part1_reproduction.md`](part1_reproduction.md), [`part1_report.md`](part1_report.md)) rebuilt Random Forests
 from scratch and matched Breiman (2001) Table 2 on the Wisconsin Breast
 Cancer data. That work fixed one design choice without testing it: every
 tree split on **Gini impurity**, the CART and Breiman default.
@@ -30,10 +30,10 @@ lives in its own files and reuses Part 1 only through imports.
 
 | File | Purpose |
 |---|---|
-| [`split_criteria.py`](split_criteria.py) | `CriterionTree`, a subclass of the Part 1 tree that adds `criterion="entropy"`, plus a matching `train_forest`. With `criterion="gini"` it gives the same trees as Part 1. |
-| [`criterion_comparison.py`](criterion_comparison.py) | Paired 100-repetition comparison and a per-node split-agreement audit. |
-| [`results/criterion_comparison.txt`](results/criterion_comparison.txt) | Summary output. |
-| [`results/criterion_comparison_per_repeat.csv`](results/criterion_comparison_per_repeat.csv) | Per-repetition test errors for every setting and criterion. |
+| [`split_criteria.py`](../split_criteria.py) | `CriterionTree`, a subclass of the Part 1 tree that adds `criterion="entropy"`, plus a matching `train_forest`. With `criterion="gini"` it gives the same trees as Part 1. |
+| [`criterion_comparison.py`](../criterion_comparison.py) | Paired 100-repetition comparison and a per-node split-agreement audit. |
+| [`results/criterion_comparison.txt`](../results/criterion_comparison.txt) | Summary output. |
+| [`results/criterion_comparison_per_repeat.csv`](../results/criterion_comparison_per_repeat.csv) | Per-repetition test errors for every setting and criterion. |
 
 Entropy is `−Σ p_k log₂ p_k`, and a split is scored by its information gain.
 Gini is `1 − Σ p_k²`.

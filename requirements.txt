@@ -3,3 +3,7 @@ pandas
 scikit-learn
 ucimlrepo
 matplotlib
+scipy
+reportlab
+pymupdf
+cleanlab

@@ -1,0 +1,11 @@
+dataset,rows,unique rows,features,classes,smallest class,largest class
+WBC,683,449,9,2,213,236
+WDBC,569,569,30,2,212,357
+Glass,214,213,9,6,9,76
+Wine,178,178,13,3,48,71
+Iris,150,149,4,3,49,50
+Sonar,208,208,60,2,97,111
+Ionosphere,351,350,34,2,125,225
+Vehicle,845,845,18,4,199,217
+Ecoli,336,336,7,8,2,143
+Heart,270,270,13,2,120,150

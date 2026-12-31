@@ -168,7 +168,7 @@ over 100 repetitions.
 | F = 3 (`⌊√p⌋`) | 2.70 | 2.03 | 0.20 | – |
 | Adaboost, 50 trees (not reimplemented) | – | – | – | 3.2 |
 
-![Comparison with Breiman (2001) Table 2](figures/paper_comparison.png)
+![Comparison with Breiman (2001) Table 2](../figures/paper_comparison.png)
 
 **Reading the comparison.**
 
@@ -204,14 +204,14 @@ over 100 repetitions.
 | Mean proximity, same class | 0.681 |
 | Mean proximity, different class | 0.008 |
 
-![Proximity heatmap](figures/proximity_heatmap.png)
+![Proximity heatmap](../figures/proximity_heatmap.png)
 
 The matrix is almost block-diagonal. Cross-class proximity is rare (0.8% on
 average): benign and malignant rows hardly ever share a leaf. The benign
 block is much denser than the malignant one. Many benign rows have very
 similar, low feature values, so they reach the same leaves.
 
-![MDS embedding of 1 − proximity](figures/proximity_mds.png)
+![MDS embedding of 1 − proximity](../figures/proximity_mds.png)
 
 Classical MDS of `1 − prox` separates the two classes along the first
 dimension. Benign samples collapse onto a tight arm, and malignant samples
@@ -265,7 +265,7 @@ are spread out. The flagged outliers are covered in §7.
 | Mean | 12.65 | 138.47 |
 | Max | 349.48 | 8209.25 |
 
-![Outlier score distributions](figures/outlier_score_distribution.png)
+![Outlier score distributions](../figures/outlier_score_distribution.png)
 
 Both distributions are strongly right-skewed. For the raw score, the
 mechanism is that fully grown trees isolate a few rows in tiny leaves across

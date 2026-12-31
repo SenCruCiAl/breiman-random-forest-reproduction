@@ -1,0 +1,76 @@
+Part 3: MAD normalisation of proximity outlier scores. 20 trials per dataset; each trial flips 5% of labels, grows 100-tree forests (m = floor(sqrt p)) on the flipped data and flags exactly k = #flipped records.
+
+Datasets (labels re-indexed 0..K-1):
+  WBC (orig, with dups)  rows 683 -> 683 after dedup, p=9, K=2, class sizes [444, 239], k flipped 34
+  WBC                    rows 683 -> 449 after dedup, p=9, K=2, class sizes [213, 236], k flipped 22
+  WDBC                   rows 569 -> 569 after dedup, p=30, K=2, class sizes [212, 357], k flipped 28
+  Glass                  rows 214 -> 213 after dedup, p=9, K=6, class sizes [69, 76, 17, 13, 9, 29], k flipped 11
+  Wine                   rows 178 -> 178 after dedup, p=13, K=3, class sizes [59, 71, 48], k flipped 9
+  Iris                   rows 150 -> 149 after dedup, p=4, K=3, class sizes [50, 50, 49], k flipped 7
+
+1. Clean-label per-class raw score median / MAD (Gini forest, seed 0):
+  WBC (orig, with dups)  c0 n=444: med 1.319 MAD 0.0399; c1 n=239: med 8.810 MAD 5.0214  | max/min MAD = 126.0x
+  WBC                    c0 n=213: med 1.978 MAD 0.3966; c1 n=236: med 7.271 MAD 3.6851  | max/min MAD = 9.3x
+  WDBC                   c0 n=212: med 1.843 MAD 0.2495; c1 n=357: med 2.408 MAD 0.4965  | max/min MAD = 2.0x
+  Glass                  c0 n=69: med 12.791 MAD 6.4173; c1 n=76: med 22.731 MAD 14.5551; c2 n=17: med 10.682 MAD 2.7687; c3 n=13: med 4.748 MAD 1.4658; c4 n=9: med 4.144 MAD 1.2317; c5 n=29: med 1.602 MAD 0.1191  | max/min MAD = 122.2x
+  Wine                   c0 n=59: med 1.422 MAD 0.1070; c1 n=71: med 3.031 MAD 0.8095; c2 n=48: med 2.370 MAD 0.4367  | max/min MAD = 7.6x
+  Iris                   c0 n=50: med 1.045 MAD 0.0000; c1 n=50: med 1.745 MAD 0.1793; c2 n=49: med 1.592 MAD 0.0926  | max/min MAD = undefined (a class MAD is 0)
+
+2. Recovery of flipped records, Gini forest (mean over trials, SE in brackets):
+  dataset               rule                         recall@k          AUROC  flag rate >3  recall >3
+  WBC (orig, with dups) global MAD              0.497 (0.014)  0.945 (0.005)         19.3%      90.3%
+  WBC (orig, with dups) per-class MAD           0.450 (0.023)  0.935 (0.006)         20.4%      87.1%
+  WBC (orig, with dups) per-class percentile    0.616 (0.015)  0.947 (0.005)             -          -
+  WBC (orig, with dups) per-class log-MAD       0.438 (0.030)  0.931 (0.007)          4.8%      39.4%
+  WBC (orig, with dups) per-class IQR           0.465 (0.020)  0.940 (0.005)          6.4%      59.3%
+  WBC                   global MAD              0.766 (0.013)  0.982 (0.003)         19.9%      98.0%
+  WBC                   per-class MAD           0.618 (0.022)  0.974 (0.003)         20.4%      97.7%
+  WBC                   per-class percentile    0.741 (0.017)  0.978 (0.003)             -          -
+  WBC                   per-class log-MAD       0.605 (0.027)  0.974 (0.003)          7.3%      75.9%
+  WBC                   per-class IQR           0.641 (0.025)  0.976 (0.003)          8.5%      93.6%
+  WDBC                  global MAD              0.743 (0.012)  0.983 (0.002)         23.2%      98.6%
+  WDBC                  per-class MAD           0.773 (0.015)  0.986 (0.001)         25.0%      99.1%
+  WDBC                  per-class percentile    0.659 (0.018)  0.979 (0.001)             -          -
+  WDBC                  per-class log-MAD       0.643 (0.039)  0.979 (0.002)         14.8%      97.5%
+  WDBC                  per-class IQR           0.666 (0.032)  0.979 (0.002)         12.7%      96.4%
+  Glass                 global MAD              0.200 (0.031)  0.682 (0.013)         15.2%      24.5%
+  Glass                 per-class MAD           0.259 (0.024)  0.884 (0.009)         10.8%      51.8%
+  Glass                 per-class percentile    0.477 (0.025)  0.922 (0.008)             -          -
+  Glass                 per-class log-MAD       0.232 (0.023)  0.887 (0.008)          5.0%      23.6%
+  Glass                 per-class IQR           0.323 (0.030)  0.891 (0.008)          3.4%      25.0%
+  Wine                  global MAD              0.917 (0.018)  0.997 (0.001)         17.7%     100.0%
+  Wine                  per-class MAD           0.944 (0.013)  0.999 (0.000)         19.0%     100.0%
+  Wine                  per-class percentile    0.856 (0.014)  0.997 (0.001)             -          -
+  Wine                  per-class log-MAD       0.867 (0.026)  0.997 (0.001)         13.0%     100.0%
+  Wine                  per-class IQR           0.950 (0.015)  0.999 (0.000)          8.7%      99.4%
+  Iris                  global MAD              0.807 (0.030)  0.986 (0.004)         18.7%      97.9%
+  Iris                  per-class MAD           0.657 (0.038)  0.968 (0.008)         23.3%      97.9%
+  Iris                  per-class percentile    0.714 (0.027)  0.975 (0.007)             -          -
+  Iris                  per-class log-MAD       0.457 (0.051)  0.945 (0.011)         19.3%      97.1%
+  Iris                  per-class IQR           0.686 (0.027)  0.973 (0.008)         12.1%      95.7%
+
+3. Paired rule comparison within each dataset (Gini forest): recall@k minus per-class MAD, mean over 20 trials,
+   with Wilcoxon p Holm-adjusted over all dataset x rule tests:
+  dataset                                   global MAD          per-class percentile             per-class log-MAD                 per-class IQR
+  WBC (orig, with dups)                +0.047 (p=0.73)             +0.166 (p=0.0042)                  -0.012 (p=1)                  +0.015 (p=1)
+  WBC                                 +0.148 (p=0.004)             +0.123 (p=0.0079)                  -0.014 (p=1)                  +0.023 (p=1)
+  WDBC                                 -0.030 (p=0.88)              -0.114 (p=0.015)             -0.130 (p=0.0091)              -0.107 (p=0.015)
+  Glass                                   -0.059 (p=1)              +0.218 (p=0.004)                  -0.027 (p=1)               +0.064 (p=0.16)
+  Wine                                 -0.028 (p=0.96)             -0.089 (p=0.0079)               -0.078 (p=0.14)                  +0.006 (p=1)
+  Iris                                +0.150 (p=0.053)                  +0.057 (p=1)               -0.200 (p=0.05)                  +0.029 (p=1)
+  mean of 5 dedup sets                          +0.036                        +0.039                        -0.090                        +0.003
+
+4. Criterion effect on proximities: Gini vs entropy (same seed) against Gini vs Gini (seed +10000):
+  dataset                 rho g-e  rho g-g2  Jacc g-e  Jacc g-g2  |dRecall| g-e  |dRecall| g-g2  dRecall e-g  (per-class MAD rule)
+  WBC (orig, with dups)     0.979     0.986     0.857      0.854          0.032           0.043       +0.024
+  WBC                       0.969     0.977     0.816      0.834          0.045           0.041       -0.005
+  WDBC                      0.952     0.979     0.798      0.856          0.064           0.034       +0.007
+  Glass                     0.979     0.987     0.741      0.822          0.073           0.041       +0.036
+  Wine                      0.959     0.964     0.902      0.920          0.033           0.022       -0.011
+  Iris                      0.983     0.985     0.856      0.843          0.071           0.043       -0.000
+  pooled (dedup)            0.968     0.979     0.822      0.855          0.057           0.036       +0.006
+  Wilcoxon, rho g-e vs g-g2 (paired, n=100): mean diff -0.0102, p = 4.8e-11
+  Wilcoxon, Jaccard g-e vs g-g2 (paired, n=100): mean diff -0.0324, p = 0.049
+  Wilcoxon, |dRecall| g-e vs g-g2 (paired, n=100): mean diff +0.0213, p = 0.0085
+  Wilcoxon, recall entropy vs gini (signed, n=100): mean diff +0.0056, p = 0.55
+rho = Spearman correlation of raw outlier scores; Jacc = Jaccard overlap of the top-k flags.
